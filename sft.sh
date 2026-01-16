@@ -1,0 +1,24 @@
+accelerate launch --config_file=accelerate_configs/deepspeed_zero2.yaml \
+    --num_processes 8 \
+    --main_process_port 29300 \
+    sft.py \
+    --model_name_or_path path \
+    --per_device_train_batch_size 32 \
+    --gradient_accumulation_steps 2 \
+    --neftune_noise_alpha 5 \
+    --output_dir qwen2.5_0.5b_sft \
+    --bf16 \
+    --warmup_ratio 0.01 \
+    --weight_decay 0.0001 \
+    --use_liger_kernel True \
+    --attn_implementation "flash_attention_2" \
+    --dataset-name train.json \
+    --learning_rate 1e-5 \
+    --lr_scheduler_type linear \
+    --torch_dtype bfloat16 \
+    --gradient_checkpointing \
+    --logging_steps 10 \
+    --eval_strategy "no" \
+    --num_train_epochs 1 \
+    --save_steps 100 \
+    --report_to "none"

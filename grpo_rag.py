@@ -31,7 +31,7 @@ def reward_func_acc(prompts, completions, ground_truth, snippets, **kwargs):
             else:
                 ed = edit_distance_reward_func(answer_text,label)
                 gd = grounding_reward_func(answer_text,snippet)
-                score = 0.2 + gd * 0.2
+                score = 0.2 + gd * 0.2 + ed * 0.2
             scores.append(score)
         else:
             scores.append(0.0)
